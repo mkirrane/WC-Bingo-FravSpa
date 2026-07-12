@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo — Gunel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a0e1a; color: #f0f2f8; min-height: 100vh; padding: 16px; }
+  .header { text-align: center; padding: 16px 0 12px; }
+  .header h1 { font-size: 18px; font-weight: 600; color: #e8d060; }
+  .header h2 { font-size: 14px; font-weight: 400; color: #6080c0; margin-top: 4px; }
+  .header p { font-size: 12px; color: #4060a0; margin-top: 6px; }
+  .bingo-banner { display: none; background: #BA7517; color: #fff; border-radius: 8px; padding: 12px; text-align: center; font-size: 18px; font-weight: 600; margin: 10px 0; }
+  .bingo-banner.show { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 500px; margin: 0 auto; }
+  .cell { aspect-ratio: 1; border-radius: 8px; border: 1px solid #1e2a40; background: #111828; display: flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
+  .cell:active { transform: scale(0.96); }
+  .cell-text { font-size: 9px; line-height: 1.3; color: #c8d4f0; }
+  .cell.free { background: #185FA5; border-color: #0C447C; }
+  .cell.free .cell-text { color: #fff; }
+  .cell.marked { background: #1D9E75; border-color: #0F6E56; }
+  .cell.marked .cell-text { color: #fff; }
+  .cell.bingo-line { background: #BA7517; border-color: #854F0B; }
+  .cell.bingo-line .cell-text { color: #fff; }
+  .reset { display: block; max-width: 500px; margin: 12px auto 0; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2a3a60; background: transparent; color: #6080c0; font-size: 13px; cursor: pointer; }
+  .legend { display: flex; gap: 14px; justify-content: center; padding: 10px 0; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #6080c0; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>France vs Spain</h1>
+  <h2>World Cup 2026 Semifinal Bingo — Gunel</h2>
+  <p>Tap a square when it happens. Get 5 in a row to call BINGO!</p>
+</div>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div> Free space</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div> Marked</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div> Bingo!</div>
+</div>
+<div class="bingo-banner" id="banner">BINGO! &#127881;</div>
+<div class="grid" id="grid">
+<div class="cell" data-idx="0" onclick="toggle(0)">
+  <span class="cell-text">Red card</span>
+</div>
+<div class="cell" data-idx="1" onclick="toggle(1)">
+  <span class="cell-text">Offside flag</span>
+</div>
+<div class="cell" data-idx="2" onclick="toggle(2)">
+  <span class="cell-text">Baby with headphones</span>
+</div>
+<div class="cell" data-idx="3" onclick="toggle(3)">
+  <span class="cell-text">Nutmeg</span>
+</div>
+<div class="cell" data-idx="4" onclick="toggle(4)">
+  <span class="cell-text">Fan wearing a beret</span>
+</div>
+<div class="cell" data-idx="5" onclick="toggle(5)">
+  <span class="cell-text">Corner kick (2nd one)</span>
+</div>
+<div class="cell" data-idx="6" onclick="toggle(6)">
+  <span class="cell-text">Manager argues with 4th official</span>
+</div>
+<div class="cell" data-idx="7" onclick="toggle(7)">
+  <span class="cell-text">French cockerel or Spanish bull on camera</span>
+</div>
+<div class="cell" data-idx="8" onclick="toggle(8)">
+  <span class="cell-text">Commentator says &quot;world class&quot;</span>
+</div>
+<div class="cell" data-idx="9" onclick="toggle(9)">
+  <span class="cell-text">Corner kick</span>
+</div>
+<div class="cell" data-idx="10" onclick="toggle(10)">
+  <span class="cell-text">Player points to the sky</span>
+</div>
+<div class="cell" data-idx="11" onclick="toggle(11)">
+  <span class="cell-text">Penalty during 90 mins</span>
+</div>
+<div class="cell free" data-idx="12">
+  <span class="cell-text">&#11088; FREE</span>
+</div>
+<div class="cell" data-idx="13" onclick="toggle(13)">
+  <span class="cell-text">Sub in the first half</span>
+</div>
+<div class="cell" data-idx="14" onclick="toggle(14)">
+  <span class="cell-text">Yellow card</span>
+</div>
+<div class="cell" data-idx="15" onclick="toggle(15)">
+  <span class="cell-text">Free kick in shooting range</span>
+</div>
+<div class="cell" data-idx="16" onclick="toggle(16)">
+  <span class="cell-text">Mbappé scores</span>
+</div>
+<div class="cell" data-idx="17" onclick="toggle(17)">
+  <span class="cell-text">Griezmann scores</span>
+</div>
+<div class="cell" data-idx="18" onclick="toggle(18)">
+  <span class="cell-text">Player gets treatment on pitch</span>
+</div>
+<div class="cell" data-idx="19" onclick="toggle(19)">
+  <span class="cell-text">Player carded for arguing with ref</span>
+</div>
+<div class="cell" data-idx="20" onclick="toggle(20)">
+  <span class="cell-text">VAR check</span>
+</div>
+<div class="cell" data-idx="21" onclick="toggle(21)">
+  <span class="cell-text">Bicycle kick attempt</span>
+</div>
+<div class="cell" data-idx="22" onclick="toggle(22)">
+  <span class="cell-text">Yamal scores</span>
+</div>
+<div class="cell" data-idx="23" onclick="toggle(23)">
+  <span class="cell-text">Header attempt on goal</span>
+</div>
+<div class="cell" data-idx="24" onclick="toggle(24)">
+  <span class="cell-text">Player hits post or crossbar</span>
+</div>
+</div>
+<button class="reset" onclick="resetCard()">Reset card</button>
+<script>
+var marked = Array(25).fill(false);
+marked[12] = true;
+
+function getLines() {
+  var lines = [];
+  for (var r=0;r<5;r++) lines.push([r*5,r*5+1,r*5+2,r*5+3,r*5+4]);
+  for (var c=0;c<5;c++) lines.push([c,c+5,c+10,c+15,c+20]);
+  lines.push([0,6,12,18,24]);
+  lines.push([4,8,12,16,20]);
+  return lines;
+}
+
+function checkBingo() {
+  var lines = getLines();
+  for (var i=0;i<lines.length;i++) {
+    var line = lines[i];
+    if (line.every(function(x) { return marked[x]; })) return line;
+  }
+  return null;
+}
+
+function render() {
+  var bingoLine = checkBingo();
+  var bingoSet = bingoLine ? new Set(bingoLine) : new Set();
+  var cells = document.querySelectorAll('.cell');
+  cells.forEach(function(cell) {
+    var idx = parseInt(cell.getAttribute('data-idx'));
+    cell.classList.remove('marked','bingo-line');
+    if (bingoSet.has(idx)) {
+      cell.classList.add('bingo-line');
+    } else if (marked[idx] && idx !== 12) {
+      cell.classList.add('marked');
+    }
+  });
+  var banner = document.getElementById('banner');
+  if (bingoLine) { banner.classList.add('show'); } 
+  else { banner.classList.remove('show'); }
+}
+
+function toggle(idx) {
+  if (idx === 12) return;
+  marked[idx] = !marked[idx];
+  render();
+}
+
+function resetCard() {
+  marked = Array(25).fill(false);
+  marked[12] = true;
+  render();
+}
+</script>
+</body>
+</html>
